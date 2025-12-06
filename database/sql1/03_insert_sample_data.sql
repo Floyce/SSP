@@ -40,9 +40,3 @@ INSERT INTO feedback (student_id, course_id, rating, comments, is_anonymous) VAL
 INSERT INTO admins (username, password, email, full_name, role) VALUES
 ('admin', '$2b$10$YourHashedAdminPassword1', 'admin@ssp.edu', 'System Administrator', 'admin'),
 ('superadmin', '$2b$10$YourHashedSuperPassword1', 'superadmin@ssp.edu', 'Super Administrator', 'super_admin');
--- ============================================
--- End of Sample Data Insertion
--- ============================================
--- ============================================
--- End of Sample Data Insertion
--- ============================================

@@ -1,43 +1,181 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Services Portal</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Student Services Portal - Home</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <!-- Navigation -->
     <nav>
-        <div class="logo">SSP</div>
+        <div class="logo">
+            <span>Students Service Portal</span>
+            <small style="font-size: 0.8rem; color: var(--gray);">Week 2</small>
+        </div>
         <ul>
-            <li><a href="home.html" class="active">Home</a></li>
-            <li><a href="login.html">Login</a></li>
-            <li><a href="register.html">Register</a></li>
-            <li><a href="about.html">About</a></li>
+            <li><a href="/" class="active"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="/register"><i class="fas fa-user-plus"></i> Register</a></li>
+            <li><a href="/about"><i class="fas fa-info-circle"></i> About</a></li>
         </ul>
     </nav>
-    
-    <main>
+
+    <!-- Main Content -->
+    <main class="fade-in">
+        <!-- Hero Section -->
         <section class="hero">
-            <h1>Welcome to Student Services Portal</h1>
-            <p>Manage your courses, submit feedback, and access resources</p>
-            <a href="register.html" class="btn">Get Started</a>
+            <h1> Student Services Portal</h1>
+            <p>A comprehensive platform for students to manage courses, submit feedback, and track academic progress.</p>
+            <div style="margin-top: 2rem;">
+                <a href="/register" class="btn">Get Started <i class="fas fa-arrow-right"></i></a>
+                <a href="/login" class="btn btn-outline" style="margin-left: 1rem;">Student Login</a>
+            </div>
         </section>
-        
-        <section class="features">
-            <div class="feature-card">
-                <h3>Course Enrollment</h3>
-                <p>Browse and enroll in available courses</p>
+
+        <!-- Week Progress -->
+        <section class="week-progress">
+            <h2> Project Progress: Week 2 of 10</h2>
+            <p>Database Schema Design - Complete!</p>
+            <div class="progress-bar">
+                <div class="progress" style="width: 20%;"></div>
             </div>
-            <div class="feature-card">
-                <h3>Feedback System</h3>
-                <p>Submit feedback for courses and services</p>
+            <div style="display: flex; justify-content: space-between; color: var(--gray); font-size: 0.9rem;">
+                <span>Week 1: Setup</span>
+                <span>Week 2: Database</span>
+                <span>Week 3: Scripting</span>
+                <span>Week 4: Forms</span>
+                <span>Week 5: CRUD</span>
             </div>
-            <div class="feature-card">
-                <h3>Progress Tracking</h3>
-                <p>Monitor your academic progress</p>
+        </section>
+
+        <!-- Features Grid -->
+        <section>
+            <h2 style="text-align: center; margin-bottom: 2rem;"> What You Can Do</h2>
+            <div class="features-grid">
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>Student Accounts</h3>
+                    <p>Create your profile, login securely, and manage your academic information.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>Course Management</h3>
+                    <p>Browse available courses, enroll in subjects, and track your progress.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>Feedback System</h3>
+                    <p>Submit course ratings and comments to help improve teaching quality.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>Admin Dashboard</h3>
+                    <p>Administrators can manage enrollments, view reports, and monitor activity.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Database Visualization -->
+        <section class="db-visual">
+            <h2><i class="fas fa-database"></i> Database Schema</h2>
+            <p>Week 2 Focus: We designed a 5-table MySQL database structure.</p>
+            
+            <div class="table-visual">
+                <div class="table-card">
+                    <h4><i class="fas fa-users"></i> Students</h4>
+                    <ul>
+                        <li>student_id</li>
+                        <li>first_name</li>
+                        <li>last_name</li>
+                        <li>email</li>
+                        <li>password</li>
+                    </ul>
+                </div>
+                
+                <div class="table-card">
+                    <h4><i class="fas fa-book"></i> Courses</h4>
+                    <ul>
+                        <li>course_id</li>
+                        <li>course_code</li>
+                        <li>course_name</li>
+                        <li>credits</li>
+                        <li>instructor</li>
+                    </ul>
+                </div>
+                
+                <div class="table-card">
+                    <h4><i class="fas fa-clipboard-check"></i> Enrollments</h4>
+                    <ul>
+                        <li>enrollment_id</li>
+                        <li>student_id</li>
+                        <li>course_id</li>
+                        <li>status</li>
+                        <li>enrollment_date</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section style="text-align: center; margin: 4rem 0;">
+            <h2>Ready to Join?</h2>
+            <p style="max-width: 600px; margin: 1rem auto 2rem;">Join hundreds of students already managing their academic journey with SSP.</p>
+            <div>
+                <a href="/register" class="btn" style="padding: 1rem 3rem; font-size: 1.1rem;">
+                    <i class="fas fa-user-graduate"></i> Register Now
+                </a>
+                <p style="margin-top: 1rem; color: var(--gray);">
+                    Already have an account? <a href="/login" style="color: var(--primary); text-decoration: none;">Login here </a>
+                </p>
             </div>
         </section>
     </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3 style="color: white;">Student Services Portal</h3>
+            <p>CIT 417 - Web Development Project | Week 2: Database Schema Design</p>
+            
+            <div class="footer-links">
+                <a href="/"><i class="fas fa-home"></i> Home</a>
+                <a href="/login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="/register"><i class="fas fa-user-plus"></i> Register</a>
+                <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+            </div>
+            
+            <p style="margin-top: 1.5rem; color: #aaa; font-size: 0.9rem;">
+                <i class="fas fa-code"></i> Built with Node.js, Express, MySQL & 
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate progress bar
+            const progressBar = document.querySelector('.progress');
+            setTimeout(() => {
+                progressBar.style.width = '20%';
+            }, 500);
+            
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
 </body>
 </html>

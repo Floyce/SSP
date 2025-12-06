@@ -1,68 +1,229 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About - Student Services Portal</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <nav>
-        <div class="logo">SSP</div>
+        <div class="logo">
+            <span>SSP</span>
+            <small style="font-size: 0.8rem; color: var(--gray);">About</small>
+        </div>
         <ul>
-            <li><a href="/">Home</a></li>
-            <li><a href="/login">Login</a></li>
-            <li><a href="/register">Register</a></li>
-            <li><a href="/about" class="active">About</a></li>
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="/register"><i class="fas fa-user-plus"></i> Register</a></li>
+            <li><a href="/about" class="active"><i class="fas fa-info-circle"></i> About</a></li>
         </ul>
     </nav>
-    
+
     <main>
-        <section class="about-section">
-            <h1>About Student Services Portal</h1>
-            
-            <div class="about-content">
-                <h2>Project Overview</h2>
-                <p>The Student Services Portal (SSP) is a web application developed as part of CIT 417 coursework. It provides students with a platform to manage their academic activities.</p>
+        <div class="fade-in">
+            <!-- Hero Section -->
+            <section class="hero" style="text-align: left;">
+                <h1>About SSP</h1>
+                <p>Student Services Portal - A comprehensive academic management system built as part of CIT 417 coursework.</p>
+            </section>
+
+            <!-- Project Overview -->
+            <section class="card" style="margin: 2rem 0;">
+                <h2><i class="fas fa-project-diagram"></i> Project Overview</h2>
+                <p>The Student Services Portal (SSP) is a 10-week web development project that demonstrates full-stack development skills from frontend to backend, including database design and deployment.</p>
                 
-                <h2>Features</h2>
-                <ul>
-                    <li>Student Registration & Authentication</li>
-                    <li>Course Enrollment Management</li>
-                    <li>Feedback Submission System</li>
-                    <li>Admin Dashboard for Management</li>
-                    <li>Real-time Course Search</li>
-                </ul>
-                
-                <h2>Technology Stack</h2>
-                <div class="tech-stack">
-                    <div class="tech-item">
-                        <h3>Frontend</h3>
-                        <p>HTML5, CSS3, JavaScript</p>
+                <div class="features-grid" style="margin-top: 2rem;">
+                    <div class="card">
+                        <div class="card-icon">🎯</div>
+                        <h3>Purpose</h3>
+                        <p>Provide students with a centralized platform for academic management, course enrollment, and feedback submission.</p>
                     </div>
-                    <div class="tech-item">
-                        <h3>Backend</h3>
-                        <p>Node.js, Express.js</p>
+                    
+                    <div class="card">
+                        <div class="card-icon">📚</div>
+                        <h3>Academic</h3>
+                        <p>CIT 417 - Web Development course project demonstrating real-world web application development.</p>
                     </div>
-                    <div class="tech-item">
-                        <h3>Database</h3>
-                        <p>MySQL</p>
-                    </div>
-                    <div class="tech-item">
-                        <h3>Tools</h3>
-                        <p>VS Code, Git, GitHub</p>
+                    
+                    <div class="card">
+                        <div class="card-icon"></div>
+                        <h3>Scope</h3>
+                        <p>10-week development cycle covering everything from static pages to database, authentication, and deployment.</p>
                     </div>
                 </div>
+            </section>
+
+            <!-- Week 2 Focus -->
+            <section class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; margin: 2rem 0;">
+                <h2 style="color: white;"><i class="fas fa-database"></i> Week 2: Database Schema Design</h2>
+                <p style="color: rgba(255,255,255,0.9);">This week focused on designing and implementing the database structure that powers the entire application.</p>
                 
-                <h2>Development Timeline</h2>
-                <p>This project follows a 10-week development plan as outlined in the CIT 417 Lab Manual.</p>
-            </div>
-        </section>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: var(--border-radius);">
+                        <h4 style="color: white;"><i class="fas fa-table"></i> 5 Tables</h4>
+                        <p style="color: rgba(255,255,255,0.8);">Designed comprehensive database schema</p>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: var(--border-radius);">
+                        <h4 style="color: white;"><i class="fas fa-code-branch"></i> Relationships</h4>
+                        <p style="color: rgba(255,255,255,0.8);">Proper foreign key relationships</p>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: var(--border-radius);">
+                        <h4 style="color: white;"><i class="fas fa-plug"></i> Connected</h4>
+                        <p style="color: rgba(255,255,255,0.8);">Node.js to MySQL integration</p>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.1); padding: 1.5rem; border-radius: var(--border-radius);">
+                        <h4 style="color: white;"><i class="fas fa-check-circle"></i> Ready</h4>
+                        <p style="color: rgba(255,255,255,0.8);">Schema ready for Week 3 data</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technology Stack -->
+            <section class="card" style="margin: 2rem 0;">
+                <h2><i class="fas fa-cogs"></i> Technology Stack</h2>
+                <p>SSP is built using modern web development technologies:</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                    <div style="text-align: center; padding: 1.5rem; background: var(--light); border-radius: var(--border-radius);">
+                        <i class="fab fa-html5" style="font-size: 2.5rem; color: #e34f26;"></i>
+                        <h4>HTML5</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Structure</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 1.5rem; background: var(--light); border-radius: var(--border-radius);">
+                        <i class="fab fa-css3-alt" style="font-size: 2.5rem; color: #1572b6;"></i>
+                        <h4>CSS3</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Styling</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 1.5rem; background: var(--light); border-radius: var(--border-radius);">
+                        <i class="fab fa-js" style="font-size: 2.5rem; color: #f7df1e;"></i>
+                        <h4>JavaScript</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Interactivity</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 1.5rem; background: var(--light); border-radius: var(--border-radius);">
+                        <i class="fab fa-node-js" style="font-size: 2.5rem; color: #339933;"></i>
+                        <h4>Node.js</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Backend</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 1.5rem; background: var(--light); border-radius: var(--border-radius);">
+                        <i class="fas fa-database" style="font-size: 2.5rem; color: #00758f;"></i>
+                        <h4>MySQL</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Database</p>
+                    </div>
+                    
+                    <div style="text-align: center; padding: 1.5rem; background: var(--light); border-radius: var(--border-radius);">
+                        <i class="fab fa-github" style="font-size: 2.5rem; color: #181717;"></i>
+                        <h4>GitHub</h4>
+                        <p style="font-size: 0.9rem; color: var(--gray);">Version Control</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Development Timeline -->
+            <section class="card" style="margin: 2rem 0;">
+                <h2><i class="fas fa-calendar-alt"></i> Development Timeline</h2>
+                <p>10-week structured development process:</p>
+                
+                <div style="margin-top: 1.5rem; position: relative; padding-left: 2rem; border-left: 3px solid var(--primary);">
+                    <div style="margin-bottom: 2rem; position: relative;">
+                        <div style="position: absolute; left: -2.5rem; top: 0; width: 1.5rem; height: 1.5rem; background: var(--primary); border-radius: 50%; border: 3px solid white;"></div>
+                        <h4 style="color: var(--primary);">Week 1: Static Homepage</h4>
+                        <p>Project setup, HTML/CSS, basic navigation</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem; position: relative;">
+                        <div style="position: absolute; left: -2.5rem; top: 0; width: 1.5rem; height: 1.5rem; background: var(--primary); border-radius: 50%; border: 3px solid white;"></div>
+                        <h4 style="color: var(--primary);">Week 2: Database Schema <span class="badge badge-success">Current</span></h4>
+                        <p>MySQL database design, table creation, connections</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem; position: relative;">
+                        <div style="position: absolute; left: -2.5rem; top: 0; width: 1.5rem; height: 1.5rem; background: var(--light-gray); border-radius: 50%; border: 3px solid white;"></div>
+                        <h4>Week 3: Server-side Scripting</h4>
+                        <p>Login authentication, form processing, sessions</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem; position: relative;">
+                        <div style="position: absolute; left: -2.5rem; top: 0; width: 1.5rem; height: 1.5rem; background: var(--light-gray); border-radius: 50%; border: 3px solid white;"></div>
+                        <h4>Week 4: Form Handling</h4>
+                        <p>Registration, validation, database insertion</p>
+                    </div>
+                    
+                    <div style="position: relative;">
+                        <div style="position: absolute; left: -2.5rem; top: 0; width: 1.5rem; height: 1.5rem; background: var(--light-gray); border-radius: 50%; border: 3px solid white;"></div>
+                        <h4>Week 5-10: Continued Development</h4>
+                        <p>CRUD operations, admin panel, AJAX, deployment</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call to Action -->
+            <section style="text-align: center; margin: 3rem 0;">
+                <h2>Ready to Explore?</h2>
+                <p style="max-width: 600px; margin: 1rem auto 2rem;">Check out the current implementation or get involved with the project.</p>
+                <div>
+                    <a href="/" class="btn"><i class="fas fa-home"></i> Home</a>
+                    <a href="/register" class="btn btn-success" style="margin-left: 1rem;"><i class="fas fa-user-plus"></i> Try Registration</a>
+                    <a href="/login" class="btn btn-outline" style="margin-left: 1rem;"><i class="fas fa-sign-in-alt"></i> Test Login</a>
+                </div>
+            </section>
+        </div>
     </main>
-    
+
     <footer>
-        <p>CIT 417 - Student Services Portal &copy; 2024</p>
-        <p>Developed as part of academic coursework</p>
+        <div class="footer-content">
+            <h3 style="color: white;">Student Services Portal</h3>
+            <p>CIT 417 - Web Development Project | Week 2: Database Schema Design</p>
+            
+            <div class="footer-links">
+                <a href="/"><i class="fas fa-home"></i> Home</a>
+                <a href="/login"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="/register"><i class="fas fa-user-plus"></i> Register</a>
+                <a href="/about"><i class="fas fa-info-circle"></i> About</a>
+            </div>
+            
+            <p style="margin-top: 1.5rem; color: #aaa; font-size: 0.9rem;">
+                <i class="fas fa-code"></i> Professional UI/UX Implemented | Database Schema Complete
+            </p>
+        </div>
     </footer>
+
+    <script>
+        // Add some animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate timeline dots
+            const dots = document.querySelectorAll('[style*="background: var(--primary)"]');
+            dots.forEach((dot, index) => {
+                setTimeout(() => {
+                    dot.style.transform = 'scale(1.2)';
+                    setTimeout(() => {
+                        dot.style.transform = 'scale(1)';
+                    }, 300);
+                }, index * 200);
+            });
+            
+            // Add hover effects to tech icons
+            const techIcons = document.querySelectorAll('[class*="fa-"]');
+            techIcons.forEach(icon => {
+                icon.parentElement.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                });
+                
+                icon.parentElement.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
 </body>
 </html>

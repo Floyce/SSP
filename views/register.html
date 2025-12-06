@@ -1,0 +1,361 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration - SSP</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .registration-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .registration-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--light-gray);
+            z-index: 1;
+        }
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+            color: var(--gray);
+        }
+        .step.active .step-number {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+        .step-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+        .step.active .step-label {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .requirements {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .requirements ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .requirements li {
+            padding: 0.25rem 0;
+            color: var(--gray);
+        }
+        .requirements li.valid {
+            color: var(--success);
+        }
+        .requirements li i {
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <span>SSP</span>
+            <small style="font-size: 0.8rem; color: var(--gray);">Register</small>
+        </div>
+        <ul>
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="/login"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="/register" class="active"><i class="fas fa-user-plus"></i> Register</a></li>
+            <li><a href="/about"><i class="fas fa-info-circle"></i> About</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="form-container fade-in" style="max-width: 600px;">
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-user-graduate" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h2>Create Student Account</h2>
+                <p style="color: var(--gray);">Join thousands of students managing their academic journey</p>
+            </div>
+
+            <div class="alert alert-info">
+                <i class="fas fa-database"></i> 
+                <strong>Week 4 Preview:</strong> This data will be stored in the database!
+            </div>
+
+            <!-- Registration Steps -->
+            <div class="registration-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Personal Info</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Account Setup</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Complete</div>
+                </div>
+            </div>
+
+            <form id="registerForm">
+                <!-- Personal Information -->
+                <h3 style="margin-bottom: 1.5rem;"><i class="fas fa-user-circle"></i> Personal Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first_name"><i class="fas fa-user"></i> First Name</label>
+                        <input type="text" id="first_name" class="form-control" placeholder="John" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name"><i class="fas fa-user"></i> Last Name</label>
+                        <input type="text" id="last_name" class="form-control" placeholder="Doe" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="john.doe@student.edu" required>
+                    <small style="color: var(--gray); font-size: 0.85rem;">Your university email preferred</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone"><i class="fas fa-phone"></i> Phone Number (Optional)</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 123-4567">
+                </div>
+
+                <!-- Account Setup -->
+                <h3 style="margin-top: 2.5rem; margin-bottom: 1.5rem;"><i class="fas fa-lock"></i> Account Security</h3>
+                
+                <div class="requirements">
+                    <p style="margin-bottom: 0.5rem; font-weight: 600;">Password Requirements:</p>
+                    <ul>
+                        <li id="req-length"><i class="fas fa-circle"></i> At least 6 characters</li>
+                        <li id="req-uppercase"><i class="fas fa-circle"></i> One uppercase letter</li>
+                        <li id="req-number"><i class="fas fa-circle"></i> One number</li>
+                        <li id="req-match"><i class="fas fa-circle"></i> Passwords match</li>
+                    </ul>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-key"></i> Password</label>
+                        <input type="password" id="password" class="form-control" placeholder="Create a strong password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password"><i class="fas fa-key"></i> Confirm Password</label>
+                        <input type="password" id="confirm_password" class="form-control" placeholder="Repeat your password" required>
+                    </div>
+                </div>
+
+                <!-- Terms -->
+                <div class="form-group" style="margin-top: 2rem;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" required>
+                        I agree to the <a href="#" style="color: var(--primary);">Terms of Service</a> and <a href="#" style="color: var(--primary);">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-success" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+
+                <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--light-gray);">
+                    <p style="color: var(--gray);">
+                        Already have an account? <a href="/login" style="color: var(--primary); text-decoration: none; font-weight: 600;">Sign in here</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="/" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </main>
+
+    <script>
+        // Password requirement validation
+        function checkRequirements() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            
+            // Check each requirement
+            const lengthReq = document.getElementById('req-length');
+            const upperReq = document.getElementById('req-uppercase');
+            const numberReq = document.getElementById('req-number');
+            const matchReq = document.getElementById('req-match');
+            
+            // Update icons and colors
+            lengthReq.className = password.length >= 6 ? 'valid' : '';
+            lengthReq.innerHTML = password.length >= 6 ? 
+                '<i class="fas fa-check-circle"></i> At least 6 characters' : 
+                '<i class="fas fa-circle"></i> At least 6 characters';
+                
+            upperReq.className = /[A-Z]/.test(password) ? 'valid' : '';
+            upperReq.innerHTML = /[A-Z]/.test(password) ? 
+                '<i class="fas fa-check-circle"></i> One uppercase letter' : 
+                '<i class="fas fa-circle"></i> One uppercase letter';
+                
+            numberReq.className = /[0-9]/.test(password) ? 'valid' : '';
+            numberReq.innerHTML = /[0-9]/.test(password) ? 
+                '<i class="fas fa-check-circle"></i> One number' : 
+                '<i class="fas fa-circle"></i> One number';
+                
+            matchReq.className = password === confirmPassword && password.length > 0 ? 'valid' : '';
+            matchReq.innerHTML = password === confirmPassword && password.length > 0 ? 
+                '<i class="fas fa-check-circle"></i> Passwords match' : 
+                '<i class="fas fa-circle"></i> Passwords match';
+        }
+        
+        // Real-time validation
+        document.getElementById('password').addEventListener('input', checkRequirements);
+        document.getElementById('confirm_password').addEventListener('input', checkRequirements);
+        
+        // Form submission
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const formData = {
+                firstName: document.getElementById('first_name').value.trim(),
+                lastName: document.getElementById('last_name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                password: document.getElementById('password').value,
+                terms: document.getElementById('terms').checked
+            };
+            
+            // Validate
+            let isValid = true;
+            let errorMessage = '';
+            
+            if (!formData.firstName || !formData.lastName) {
+                isValid = false;
+                errorMessage = 'Please enter your full name';
+            } else if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+                isValid = false;
+                errorMessage = 'Please enter a valid email address';
+            } else if (formData.password.length < 6) {
+                isValid = false;
+                errorMessage = 'Password must be at least 6 characters';
+            } else if (formData.password !== document.getElementById('confirm_password').value) {
+                isValid = false;
+                errorMessage = 'Passwords do not match';
+            } else if (!formData.terms) {
+                isValid = false;
+                errorMessage = 'Please agree to the terms and conditions';
+            }
+            
+            if (!isValid) {
+                showAlert(errorMessage, 'danger');
+                return;
+            }
+            
+            // Show success
+            showAlert(' Account created successfully! Week 4 will save this to database.', 'success');
+            
+            // Log the data (Week 4 will save to database)
+            console.log('Registration data (Week 4 will save to database):', {
+                ...formData,
+                password: '***'.repeat(formData.password.length > 0 ? 1 : 0)
+            });
+            
+            // Update step indicator
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.querySelectorAll('.step')[2].classList.add('active');
+            
+            // Show preview of what will be stored
+            setTimeout(() => {
+                const previewHTML = `
+                    <div class="alert alert-info" style="margin-top: 1rem;">
+                        <strong>Week 4 Database Preview:</strong><br>
+                        This data will be inserted into the <strong>students</strong> table:<br>
+                         Name: ${formData.firstName} ${formData.lastName}<br>
+                         Email: ${formData.email}<br>
+                         Phone: ${formData.phone || 'Not provided'}<br>
+                         Password: <em>(encrypted)</em>
+                    </div>
+                `;
+                document.getElementById('registerForm').insertAdjacentHTML('beforeend', previewHTML);
+                
+                // Scroll to show message
+                window.scrollTo(0, document.body.scrollHeight);
+            }, 1000);
+        });
+        
+        function showAlert(message, type) {
+            // Remove existing alerts (except info ones)
+            const existingAlerts = document.querySelectorAll('.alert:not(.alert-info)');
+            existingAlerts.forEach(alert => alert.remove());
+            
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i>
+                ${message}
+            `;
+            
+            const form = document.getElementById('registerForm');
+            form.insertBefore(alertDiv, form.firstChild);
+            
+            // Auto remove after 5 seconds (except success)
+            if (type !== 'success') {
+                setTimeout(() => alertDiv.remove(), 5000);
+            }
+        }
+        
+        // Initialize requirements check
+        checkRequirements();
+        
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                // Add focus effects
+                input.addEventListener('focus', function() {
+                    this.style.boxShadow = '0 0 0 3px rgba(67, 97, 238, 0.2)';
+                    this.parentElement.style.transform = 'translateY(-2px)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.style.boxShadow = '';
+                    this.parentElement.style.transform = 'translateY(0)';
+                });
+                
+                // Add validation on blur
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() && this.checkValidity()) {
+                        this.style.borderColor = '#4cc9f0';
+                    } else if (this.required && !this.value.trim()) {
+                        this.style.borderColor = '#f72585';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

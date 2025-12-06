@@ -1,0 +1,50 @@
+# Create test.html to verify links
+$testHtml = @"
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SSP Link Test</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .test { padding: 10px; margin: 5px; background: #f0f0f0; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>🔗 SSP Link Test</h1>
+    
+    <div class="test">
+        <h3>Test Links:</h3>
+        <ul>
+            <li><a href="/" target="_blank">Home</a></li>
+            <li><a href="/login" target="_blank">Login</a></li>
+            <li><a href="/register" target="_blank">Register</a></li>
+            <li><a href="/about" target="_blank">About</a></li>
+        </ul>
+    </div>
+    
+    <div class="test">
+        <h3>Test JSON Routes:</h3>
+        <ul>
+            <li><a href="/db-test" target="_blank">DB Test</a> (should show JSON)</li>
+            <li><a href="/debug" target="_blank">Debug</a> (should show JSON)</li>
+        </ul>
+    </div>
+    
+    <div class="test">
+        <h3>Current Links in Your HTML:</h3>
+        <div id="link-check">Checking...</div>
+    </div>
+    
+    <script>
+        // Check what links are in the page
+        const links = Array.from(document.getElementsByTagName('a'));
+        const linkList = links.map(link => \`\${link.textContent}: \${link.href}\`).join('<br>');
+        document.getElementById('link-check').innerHTML = linkList;
+    </script>
+</body>
+</html>
+"@
+
+$testHtml | Out-File -FilePath "public/link_test.html" -Encoding UTF8
